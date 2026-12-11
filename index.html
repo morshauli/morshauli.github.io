@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mor Shauli</title>
+<meta name="description" content="Mor Shauli, photographer and multidisciplinary artist. Photography and Law and Magic: ink, lead, prayer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, exact, the work first; taken from Mor's own English submission dossier.
+   IDEA: the dossier's page: running header (section left, name right), large serif title, small bold capitals as labels, text column beside images.
+   PICTURE: the photographs and drawings themselves; nothing drawn.
+   COLOUR and TYPE: always white and ink, grey captions (Mor: white background in every mode). Instrument Serif titles, Inter body and labels.
+   LAYOUT: generous white margins, text left, images right; index on the left half, the image on the right half. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;--bg:#fff;--ink:#151515;--mute:#8a8d90;--line:#e8e8e8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400}
+.lab{font-size:10.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.view{display:none}.view.on{display:block}
+:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 20px;align-items:baseline;padding:20px max(4vw,16px) 0;font-size:12px;position:relative;z-index:3}
+.top .sec{color:var(--mute)}
+.top .name{justify-self:center;font-size:18px}
+.top nav{justify-self:end;display:flex;gap:16px;flex-wrap:wrap}
+.top nav a{color:var(--mute);padding:10px 0}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}
+@media(max-width:700px){.top{grid-template-columns:1fr auto}.top .sec{display:none}.top .name{justify-self:start}}
+</style>
+<header class="top">
+  <span class="sec" id="sec"></span>
+  <a class="name serif" href="#">Mor Shauli</a>
+  <nav aria-label="Sections">
+    <a href="#law-and-magic" data-nav="law-and-magic">Law and Magic</a>
+    <a href="#photography" data-nav="photography">Photography</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+  </nav>
+</header>
+
+<style>
+.home{max-width:1240px;margin:0 auto;padding:clamp(28px,5vw,64px) max(4vw,16px) 40px;position:relative}
+.home h1{font-size:clamp(44px,6vw,72px);line-height:1;margin:0 0 6px}
+.home .who{color:var(--mute);margin-bottom:clamp(24px,4vw,44px)}
+.entry{display:grid;grid-template-columns:1fr 1fr;gap:max(3vw,14px)}
+.entry img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--line)}
+.entry .t{font-size:30px;line-height:1.05;margin-top:14px}
+.entry .s{color:var(--mute);margin-top:6px}
+.svc{display:flex;justify-content:flex-end;margin-top:28px;font-size:12px;color:var(--mute)}
+.svc a{padding:10px 0;border-bottom:1px solid var(--line)}
+.svc a:hover{color:var(--ink)}
+@media(max-width:600px){.entry{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-home" aria-label="Entry">
+  <div class="home">
+    <h1 class="serif">Mor Shauli</h1>
+    <div class="who">Photographer and multidisciplinary artist</div>
+    <div class="entry">
+      <a href="#law-and-magic"><img src="img/lm-drawing.jpg" alt="Law and Magic: ink drawing with lead"><div class="lab" style="margin-top:16px">Ink, lead, prayer</div><div class="t serif">Law and Magic</div></a>
+      <a href="#photography"><img src="img/r0004057.jpg" alt="Photography: R0004057, Czech Republic"><div class="lab" style="margin-top:16px">2019–2025</div><div class="t serif">Photography</div></a>
+    </div>
+    <div class="svc"><a href="#services">Services</a></div>
+  </div>
+</section>
+
+<style>
+.idx{max-width:1400px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 100px;position:relative}
+.idx h1{font-size:clamp(40px,5vw,60px);line-height:1;margin:0 0 26px}
+.list{list-style:none;margin:0;padding:0;width:48%;position:relative;z-index:2}
+.list a{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.list .t{font-size:21px;line-height:1.25}
+.list .d{font-size:12px;color:var(--mute)}
+.list a:hover .t,.list a:focus-visible .t{font-style:italic}
+.peek{position:fixed;top:0;bottom:0;right:0;width:46%;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;padding:90px max(4vw,16px) 70px}
+.peek img{max-height:100%;max-width:100%;object-fit:contain}
+.peek.on{opacity:1}
+.grid{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:max(1.6vw,10px)}
+.grid a img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--line)}
+.grid a span{display:block;font-size:11px;color:var(--mute);margin-top:6px}
+.isgrid .list,.isgrid .peek{display:none}.isgrid .grid{display:grid}
+.switch{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--bg);padding:4px 8px;border:1px solid var(--line);border-radius:20px;z-index:4}
+.switch button{padding:6px 10px;color:var(--mute);min-height:34px}.switch button[aria-pressed=true]{color:var(--ink)}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.list{width:100%}.peek{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="view" id="v-photography" aria-label="Photography">
+  <div class="idx" id="idx">
+    <div class="lab" style="margin-bottom:8px">Works 2019–2025</div>
+    <h1 class="serif">Photography</h1>
+    <ul class="list" id="list"></ul>
+    <div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div class="switch" role="group" aria-label="View">
+    <button id="bIndex" aria-pressed="true">Index</button>
+    <button id="bGrid" aria-pressed="false">Grid</button>
+  </div>
+</section>
+
+<style>
+.work{position:fixed;inset:0;background:var(--bg);z-index:10;display:none;grid-template-rows:auto minmax(0,1fr) auto;padding:18px max(4vw,16px)}
+.work.on{display:grid}
+.work .bar{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute)}
+.work .bar button{padding:10px 0;min-height:44px}
+.work figure{margin:0;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+.work figure img{max-width:100%;max-height:100%;object-fit:contain}
+.work .nav{position:absolute;inset:0;display:flex}
+.work .nav button{flex:1;cursor:w-resize}.work .nav button+button{cursor:e-resize}
+.work .cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:14px;font-size:12px;color:var(--mute)}
+.work .cap .t{font-family:"Instrument Serif",Georgia,serif;font-size:24px;color:var(--ink);line-height:1.1}
+.work .cap a{border-bottom:1px solid var(--line)}
+</style>
+<div class="work" id="work" role="dialog" aria-modal="true" aria-label="Work">
+  <div class="bar"><span id="count"></span><button id="close">Close</button></div>
+  <figure><img id="wimg" alt=""><div class="nav"><button id="prev" aria-label="Previous work"></button><button id="next" aria-label="Next work"></button></div></figure>
+  <div class="cap">
+    <div><div class="t" id="wt"></div><div id="wd"></div></div>
+    <div style="text-align:right">Archival pigment print on fine art paper<br>40×60, 70×105, 120×180 cm · <a href="#contact">Enquire</a></div>
+  </div>
+</div>
+
+<style>
+.page{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,40px) max(4vw,16px) 80px}
+.page h1{font-size:clamp(40px,5vw,60px);line-height:1;margin:0 0 28px}
+.cols{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.txt p{margin:0 0 1.1em;max-width:520px}
+.txt .lab{margin:0 0 10px}
+.pics{display:grid;gap:max(2vw,12px)}
+.pics figure{margin:0}.pics img{width:100%;display:block;background:var(--line)}
+.pics figcaption,.cap2{font-size:11px;color:var(--mute);margin-top:6px}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+.tri img{width:100%;display:block}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-law-and-magic" aria-label="Law and Magic">
+  <div class="page">
+    <div class="lab" style="margin-bottom:8px">Ink, lead, prayer</div>
+    <h1 class="serif">Law and Magic</h1>
+    <div class="cols">
+      <div class="txt">
+        <div class="lab">Origins</div>
+        <p>As a child, in my grandmother's kitchen, in a family that came from Iraq, a ritual was performed for me whose meaning I did not fully understand. I remember fire on the gas stove, metal turning liquid, a small explosion as it met the water, and words in Iraqi Judeo-Arabic above my head. This was the Rasassia ritual, the melting of lead to drive away mazikin, harmful spirits.</p>
+        <div class="lab">The practice</div>
+        <p>Today I melt the lead myself. It is ritual, prayer, sculpture, play and research. I recite a prayer three times while the lead melts and pour it into salt water. I photograph the frozen form, and in doing so lock it into an image. The print becomes the ground for a minimal, simple and direct drawing in black ink, close to the language of the drawings on the Babylonian incantation bowls. The image bears witness, and the prayer acts.</p>
+      </div>
+      <div class="pics">
+        <figure><img src="img/lm-drawing.jpg" alt="Ink drawing with lead casting"><figcaption>Ink drawing, 2026</figcaption></figure>
+        <figure><img src="img/lm-lead.jpg" alt="Lead casting"><figcaption>Lead casting, 2026</figcaption></figure>
+      </div>
+    </div>
+    <div class="lab" style="margin:clamp(40px,6vw,80px) 0 14px">Drawings</div>
+    <div class="sgrid lmg">
+      <figure><img src="img/lm-d1.jpg" alt="Ink drawing" loading="lazy"><figcaption>Ink drawing, 2026</figcaption></figure>
+      <figure><img src="img/lm-d2.jpg" alt="Ink drawing" loading="lazy"><figcaption>Ink drawing, 2026</figcaption></figure>
+      <figure><img src="img/lm-d3.jpg" alt="Ink drawing" loading="lazy"><figcaption>Ink drawing, 2026</figcaption></figure>
+      <figure><img src="img/lm-d8.jpg" alt="Ink drawing" loading="lazy"><figcaption>Ink drawing, 2026</figcaption></figure>
+      <figure><img src="img/lm-d10.jpg" alt="Ink drawing" loading="lazy"><figcaption>Ink drawing, 2026</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-about" aria-label="About">
+  <div class="page">
+    <h1 class="serif">About</h1>
+    <div class="cols">
+      <div class="txt">
+        <div class="lab">Two planes</div>
+        <p>I work on two planes, and in both the gaze is the same. In photography I wander and let reality act on me. Things call to me, and I stop when something within me answers. In my work with lead I initiate and act on reality. I compose a prayer, melt, pour and draw. These are two complementary movements, an awakening from above and an awakening from below, and each contains the other. In wandering, I am the one who chooses to stop. In the ritual, the shape the lead takes is revealed to me rather than decided by me. In both cases there is a first encounter with something new. Something is revealed, and the camera arrests it.</p>
+      </div>
+      <div class="txt">
+        <div class="lab">Biography</div>
+        <p>Mor Shauli (b. 1989, Israel) is a photographer and multidisciplinary artist from a Jewish family of Iraqi descent. He graduated from the Photography Department of the Bezalel Academy of Arts and Design in 2016 and lived and worked in Berlin from 2017, before returning to Israel in 2026.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:max(3vw,24px) max(2vw,14px);margin-top:clamp(28px,4vw,56px)}
+.sgrid figure{margin:0}.sgrid .wide{grid-column:1/-1}
+.sgrid img{width:100%;display:block;background:var(--line)}
+.sgrid figcaption{font-size:11px;color:var(--mute);margin-top:8px}
+.sgrid figcaption .lab{display:block;margin-bottom:2px;color:var(--ink)}
+@media(min-width:701px){.lmg{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}}
+@media(max-width:700px){.sgrid{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-services" aria-label="Services">
+  <div class="page">
+    <div class="lab" style="margin-bottom:8px">Commissions</div>
+    <h1 class="serif">Services</h1>
+    <div class="cols">
+      <div class="txt">
+        <p>Photography for artists, galleries, institutions and brands: reproductions of paintings and works on paper, exhibition and installation views, architecture and products. Even light, accurate colour, and files prepared for print, catalogues and archive.</p>
+        <p><a href="#contact" style="border-bottom:1px solid var(--line)">Get in touch</a></p>
+      </div>
+    </div>
+    <div class="sgrid">
+      <figure class="wide"><div class="tri"><img src="img/erez-1.jpg" alt="Left panel"><img src="img/erez-2.jpg" alt="Middle panel"><img src="img/erez-3.jpg" alt="Right panel"></div>
+      <figcaption><span class="lab">Reproduction</span>Erez Israeli, Romanian Landscape, 2025. Oil sticks on old German school maps, 275 × 450 cm.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-contact" aria-label="Contact">
+  <div class="page">
+    <h1 class="serif">Contact</h1>
+    <div class="txt">
+      <div class="lab">Prints, exhibitions, commissions</div>
+      <p class="serif" style="font-size:30px;line-height:1.25;max-width:none"><a href="mailto:morshauli@gmail.com">morshauli@gmail.com</a><br><a href="https://www.instagram.com/morshauli/">Instagram @morshauli</a></p>
+    </div>
+  </div>
+</section>
+
+<script>
+{
+const W=[
+["rosa-milestone","Rosa milestone","2014","Mitzpe Ramon, Israel"],
+["r0003028","R0003028","July 2023","Ferropolis, Germany"],
+["r0002896","R0002896","July 2023","Berlin, Germany"],
+["r0000189","R0000189","September 2021","Brandenburg, Germany"],
+["r0003190","R0003190","August 2023","Zurich, Switzerland"],
+["r0002481","R0002481","February 2023","Berlin, Germany"],
+["mg4154","_MG_4154","August 2022","Donje Primišlje, Croatia"],
+["r0003815","R0003815","June 2024","Sardinia, Italy"],
+["r0002828","R0002828","May 2023","Berlin, Germany"],
+["60a0434","_60A0434","January 2025","Koh Phangan, Thailand"],
+["r0003503","R0003503","January 2024","Tel Aviv, Israel"],
+["60a1287","_60A1287","March 2025","Pushkar, India"],
+["r0003136","R0003136","August 2023","Zurich, Switzerland"],
+["r0003530","R0003530","January 2024","Tel Aviv, Israel"],
+["r0001441","R0001441","August 2022","Allgäu, Germany"],
+["r0002912","R0002912","July 2023","Brandenburg, Germany"],
+["r0000133","R0000133","September 2020","Lusatian Lakeland, Germany"],
+["r0002758","R0002758","April 2023","Jaffa, Israel"],
+["mg5707","_MG_5707","August 2019","Berlin, Germany"],
+["r0004057","R0004057","July 2024","Czech Republic"]];
+const NAMES={home:"",photography:"Photography","law-and-magic":"Law and Magic",about:"About",services:"Services",contact:"Contact"};
+const $=s=>document.getElementById(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$("list").innerHTML=W.map(w=>`<li><a href="#work-${w[0]}" data-k="${w[0]}"><span class="t serif">${esc(w[1])}</span><span class="d">${esc(w[2])} · ${esc(w[3])}</span></a></li>`).join("");
+$("grid").innerHTML=W.map(w=>`<a href="#work-${w[0]}"><img loading="lazy" src="img/${w[0]}.jpg" alt="${esc(w[1])}, ${esc(w[3])}"><span>${esc(w[1])}</span></a>`).join("");
+const peek=$("peek"),pimg=peek.querySelector("img");
+$("list").addEventListener("mouseover",e=>{const a=e.target.closest("a");if(!a)return;pimg.src="img/"+a.dataset.k+".jpg";peek.classList.add("on")});
+$("list").addEventListener("mouseleave",()=>peek.classList.remove("on"));
+let grid=matchMedia("(max-width:600px)").matches;
+try{const g=localStorage.getItem("ms-view");if(g)grid=g==="grid"}catch(e){}
+const setView=g=>{grid=g;$("idx").classList.toggle("isgrid",g);$("bGrid").setAttribute("aria-pressed",g);$("bIndex").setAttribute("aria-pressed",!g);try{localStorage.setItem("ms-view",g?"grid":"index")}catch(e){}};
+$("bGrid").onclick=()=>setView(true);$("bIndex").onclick=()=>setView(false);setView(grid);
+let cur=-1;
+const show=i=>{cur=(i+W.length)%W.length;const w=W[cur];$("wimg").src="img/"+w[0]+".jpg";$("wimg").alt=w[1]+", "+w[3];$("wt").textContent=w[1];$("wd").textContent=w[3]+", "+w[2];$("count").textContent=(cur+1)+"/"+W.length};
+const go=d=>{location.hash="work-"+W[(cur+d+W.length)%W.length][0]};
+$("prev").onclick=()=>go(-1);$("next").onclick=()=>go(1);$("close").onclick=()=>{location.hash="photography"};
+addEventListener("keydown",e=>{if(!$("work").classList.contains("on"))return;if(e.key==="ArrowLeft")go(-1);else if(e.key==="ArrowRight")go(1);else if(e.key==="Escape")location.hash="photography"});
+const route=()=>{const h=location.hash.slice(1);let v=h||"home";const work=h.startsWith("work-");
+  if(work){const i=W.findIndex(w=>"work-"+w[0]===h);if(i>-1){show(i);$("work").classList.add("on");v="photography"}}else $("work").classList.remove("on");
+  if(!$("v-"+v))v="home";
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));
+  document.querySelectorAll("[data-nav]").forEach(a=>a.toggleAttribute("aria-current",a.dataset.nav===v));
+  $("sec").textContent=NAMES[v]||"";
+  peek.classList.remove("on");if(!work)scrollTo(0,0)};
+addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
