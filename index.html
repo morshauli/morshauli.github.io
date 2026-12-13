@@ -64,7 +64,6 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </style>
 <section class="view" id="v-home" aria-label="Entry">
   <div class="home">
-    <h1 class="serif">Mor Shauli</h1>
     <div class="who">Photographer and multidisciplinary artist</div>
     <div class="entry">
       <a href="#law-and-magic"><img src="img/lm-drawing.jpg" alt="Law and Magic: ink drawing with lead"><div class="lab" style="margin-top:16px">Ink, lead, prayer</div><div class="t serif">Law and Magic</div></a>
@@ -85,14 +84,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .peek{position:fixed;top:0;bottom:0;right:0;width:46%;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s;display:flex;align-items:center;justify-content:center;padding:90px max(4vw,16px) 70px}
 .peek img{max-height:100%;max-width:100%;object-fit:contain}
 .peek.on{opacity:1}
-.grid{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:max(1.6vw,10px)}
+.grid{display:none;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px}
 .grid a img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;background:var(--line)}
-.grid a span{display:block;font-size:11px;color:var(--mute);margin-top:6px}
+.grid a span{display:none}
 .isgrid .list,.isgrid .peek{display:none}.isgrid .grid{display:grid}
 .switch{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:var(--bg);padding:4px 8px;border:1px solid var(--line);border-radius:20px;z-index:4}
 .switch button{padding:6px 10px;color:var(--mute);min-height:34px}.switch button[aria-pressed=true]{color:var(--ink)}
-@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.list{width:100%}.peek{display:none}}
-@media(max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1400px){.grid{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:1100px){.grid{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:900px){.list{width:100%}.peek{display:none}}
+@media(max-width:600px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
 </style>
 <section class="view" id="v-photography" aria-label="Photography">
   <div class="idx" id="idx">
@@ -263,9 +264,9 @@ $("grid").innerHTML=W.map(w=>`<a href="#work-${w[0]}"><img loading="lazy" src="i
 const peek=$("peek"),pimg=peek.querySelector("img");
 $("list").addEventListener("mouseover",e=>{const a=e.target.closest("a");if(!a)return;pimg.src="img/"+a.dataset.k+".jpg";peek.classList.add("on")});
 $("list").addEventListener("mouseleave",()=>peek.classList.remove("on"));
-let grid=matchMedia("(max-width:600px)").matches;
-try{const g=localStorage.getItem("ms-view");if(g)grid=g==="grid"}catch(e){}
-const setView=g=>{grid=g;$("idx").classList.toggle("isgrid",g);$("bGrid").setAttribute("aria-pressed",g);$("bIndex").setAttribute("aria-pressed",!g);try{localStorage.setItem("ms-view",g?"grid":"index")}catch(e){}};
+let grid=matchMedia("(hover:none),(max-width:900px)").matches;
+try{const g=localStorage.getItem("ms-view2");if(g)grid=g==="grid"}catch(e){}
+const setView=g=>{grid=g;$("idx").classList.toggle("isgrid",g);$("bGrid").setAttribute("aria-pressed",g);$("bIndex").setAttribute("aria-pressed",!g);try{localStorage.setItem("ms-view2",g?"grid":"index")}catch(e){}};
 $("bGrid").onclick=()=>setView(true);$("bIndex").onclick=()=>setView(false);setView(grid);
 let cur=-1;
 const show=i=>{cur=(i+W.length)%W.length;const w=W[cur];$("wimg").src="img/"+w[0]+".jpg";$("wimg").alt=w[1]+", "+w[3];$("wt").textContent=w[1];$("wd").textContent=w[3]+", "+w[2];$("count").textContent=(cur+1)+"/"+W.length};
