@@ -28,6 +28,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 </style>
 </head>
 <body>
+<script>
+/* Retry images that fail on weak connections (up to 3 tries) */
+document.addEventListener("error",e=>{const i=e.target;if(i.tagName!=="IMG")return;const base=(i.getAttribute("src")||"").split("?")[0];if(!base)return;const n=+(i.dataset.retry||0);if(n>=3)return;i.dataset.retry=n+1;setTimeout(()=>{i.src=base+"?r="+(n+1)},800*(n+1))},true);
+</script>
+
 
 <style>
 .top{display:grid;grid-template-columns:1fr auto 1fr;gap:8px 20px;align-items:baseline;padding:20px max(4vw,16px) 0;font-size:12px;position:relative;z-index:3}
@@ -260,7 +265,7 @@ const NAMES={home:"",photography:"Photography","law-and-magic":"Law and Magic",a
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 $("list").innerHTML=W.map(w=>`<li><a href="#work-${w[0]}" data-k="${w[0]}"><span class="t serif">${esc(w[1])}</span><span class="d">${esc(w[2])} · ${esc(w[3])}</span></a></li>`).join("");
-$("grid").innerHTML=W.map(w=>`<a href="#work-${w[0]}"><img loading="lazy" src="img/${w[0]}.jpg" alt="${esc(w[1])}, ${esc(w[3])}"><span>${esc(w[1])}</span></a>`).join("");
+$("grid").innerHTML=W.map(w=>`<a href="#work-${w[0]}"><img loading="lazy" src="img/t/${w[0]}.jpg" alt="${esc(w[1])}, ${esc(w[3])}"><span>${esc(w[1])}</span></a>`).join("");
 const peek=$("peek"),pimg=peek.querySelector("img");
 $("list").addEventListener("mouseover",e=>{const a=e.target.closest("a");if(!a)return;pimg.src="img/"+a.dataset.k+".jpg";peek.classList.add("on")});
 $("list").addEventListener("mouseleave",()=>peek.classList.remove("on"));
